@@ -47,17 +47,17 @@ Mac에서 Apple Silicon 및 Intel 앱을 빌드합니다:
 npm run build:mac
 ```
 
-Windows x64 설치 파일을 빌드합니다:
+Windows x64 무설치(Portable) 프로그램을 빌드합니다:
 
 ```sh
 npm run build:win
 ```
 
-Windows에서 Python 명령이 `py`인 경우 `npm ci` 후 `py -3 scripts/build.py win`을 사용합니다. Windows 빌드는 Windows에서 실행하는 것을 권장합니다. Mac에서 Windows 설치 파일을 교차 빌드할 때는 Wine 등 추가 환경이 필요할 수 있습니다. macOS 빌드는 Mac에서 실행합니다.
+Windows에서 Python 명령이 `py`인 경우 `npm ci` 후 `py -3 scripts/build.py win`을 사용합니다. Windows 빌드는 Electron 디렉터리 빌드(설치 프로그램 없음)입니다. Windows 또는 Mac에서 생성할 수 있으며, 실제 실행은 Windows x64 환경에서 확인하세요. macOS 빌드는 Mac에서 실행합니다.
 
-배포 ZIP은 `dist/release/`에 저장됩니다. 각 ZIP의 루트에는 Windows 설치 EXE 또는 macOS APP과 외부 Examples 폴더만 포함됩니다. 빌드 중에는 `dist/raw/`에 중간 산출물이 생성됩니다.
+배포 ZIP은 `dist/release/`에 저장됩니다. Windows ZIP에는 IDEALIS 폴더(IDEALIS.exe, DLL, resources 및 외부 Examples)가 포함됩니다. 압축을 전부 해제한 뒤 IDEALIS.exe를 실행하세요. EXE만 다른 곳으로 옮기면 실행되지 않습니다. Mac ZIP에는 macOS APP과 외부 Examples 폴더가 나란히 포함됩니다. 빌드 중에는 `dist/raw/`에 중간 산출물이 생성됩니다.
 
-이 프로젝트에 포함된 빌드 설정은 기존 재패키징 빌드를 대체하는 표준 electron-builder 설정입니다. 실제 설치/서명/공증 동작은 대상 OS에서 별도로 검증해야 합니다. Mac 빌드는 ad-hoc 서명을 시도하며 Apple Developer ID 서명이나 공증을 수행하지 않습니다. Windows 빌드도 별도 서명 인증서가 설정되어 있지 않습니다. 첫 배포 전에 두 운영체제에서 실행·설치 테스트를 권장합니다.
+이 프로젝트에 포함된 빌드 설정은 기존 재패키징 빌드를 대체하는 표준 electron-builder 설정입니다. 실제 실행/서명/공증 동작은 대상 OS에서 별도로 검증해야 합니다. Mac 빌드는 ad-hoc 서명을 시도하며 Apple Developer ID 서명이나 공증을 수행하지 않습니다. Windows 빌드도 별도 서명 인증서가 설정되어 있지 않습니다. 첫 배포 전에 두 운영체제에서 실행 테스트를 권장합니다.
 
 ## GitHub
 
