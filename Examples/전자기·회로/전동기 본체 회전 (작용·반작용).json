@@ -1,0 +1,122 @@
+{
+  "display": {
+    "global": {},
+    "objects": {}
+  },
+  "lenses": [],
+  "kB": 2e-07,
+  "cgroups": {
+    "1": {
+      "M": 1.4,
+      "fixed": false
+    }
+  },
+  "nocol": {},
+  "circuit": [
+    {
+      "kind": "battery",
+      "a": [
+        -1,
+        -1
+      ],
+      "b": [
+        -1,
+        1
+      ],
+      "V": 8,
+      "r": 0.1,
+      "id": 1,
+      "label": "E₁"
+    },
+    {
+      "kind": "switch",
+      "a": [
+        -1,
+        1
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "on": true,
+      "id": 2
+    },
+    {
+      "kind": "motor",
+      "a": [
+        1,
+        1
+      ],
+      "b": [
+        1,
+        -1
+      ],
+      "R": 3,
+      "Kt": 1.2,
+      "id": 3,
+      "Bv": 0.08,
+      "shaft": 5,
+      "shaftMount": "body",
+      "label": "M₁"
+    },
+    {
+      "kind": "wire",
+      "a": [
+        1,
+        -1
+      ],
+      "b": [
+        -1,
+        -1
+      ],
+      "id": 4
+    }
+  ],
+  "lights": [],
+  "coulomb": false,
+  "impulses": [],
+  "fregions": [],
+  "fluids": [],
+  "g": 0,
+  "substeps": 12,
+  "iters": 14,
+  "bodies": [
+    {
+      "type": "disc",
+      "x": 0,
+      "y": 0,
+      "r": 0.56,
+      "m": 1.5,
+      "label": "회전축",
+      "id": 5,
+      "rho": 500,
+      "vx": 0,
+      "vy": 0,
+      "om": 0,
+      "a": 0
+    }
+  ],
+  "statics": [],
+  "pulleys": [],
+  "links": [],
+  "rest": {},
+  "fric": {},
+  "defE": 1,
+  "defF": {
+    "mode": "coef",
+    "s": 0,
+    "k": 0,
+    "inf": false
+  },
+  "nid": 6,
+  "_idealisFrame": {
+    "x": 0,
+    "y": 0,
+    "w": 9.096,
+    "h": 5.76,
+    "selection": {
+      "kind": "circ",
+      "id": 3
+    }
+  }
+}

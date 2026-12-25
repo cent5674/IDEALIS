@@ -1,0 +1,138 @@
+{
+  "display": {
+    "global": {},
+    "objects": {}
+  },
+  "lenses": [],
+  "kB": 2e-07,
+  "cgroups": {
+    "1": {
+      "M": 2,
+      "fixed": false
+    }
+  },
+  "nocol": {},
+  "circuit": [
+    {
+      "kind": "resistor",
+      "a": [
+        -3,
+        1
+      ],
+      "b": [
+        -1,
+        1
+      ],
+      "R": 2,
+      "id": 1,
+      "label": "R₁"
+    },
+    {
+      "kind": "wire",
+      "a": [
+        -1,
+        1
+      ],
+      "b": [
+        -1,
+        -1
+      ],
+      "id": 2
+    },
+    {
+      "kind": "wire",
+      "a": [
+        -1,
+        -1
+      ],
+      "b": [
+        -3,
+        -1
+      ],
+      "id": 3
+    },
+    {
+      "kind": "wire",
+      "a": [
+        -3,
+        -1
+      ],
+      "b": [
+        -3,
+        1
+      ],
+      "id": 4
+    }
+  ],
+  "lights": [],
+  "coulomb": true,
+  "impulses": [
+    {
+      "a": {
+        "b": 100001,
+        "ce": 1,
+        "s": 0
+      },
+      "J": 2,
+      "ang": 0,
+      "t0": 0,
+      "kind": "impulse",
+      "id": 6
+    },
+    {
+      "a": {
+        "b": 100001,
+        "ce": 3,
+        "s": 0
+      },
+      "J": 2,
+      "ang": 0,
+      "t0": 0,
+      "kind": "impulse",
+      "id": 7
+    }
+  ],
+  "fregions": [
+    {
+      "x": 2.5,
+      "y": -2.5,
+      "w": 5,
+      "h": 5,
+      "mode": "bfield",
+      "F": 1,
+      "dir": "out",
+      "label": "자기장 진입",
+      "kind": "force",
+      "id": 5,
+      "ang": 0
+    }
+  ],
+  "fluids": [],
+  "g": 0,
+  "substeps": 12,
+  "iters": 14,
+  "bodies": [],
+  "statics": [],
+  "pulleys": [],
+  "links": [],
+  "rest": {},
+  "fric": {},
+  "defE": 1,
+  "defF": {
+    "mode": "coef",
+    "s": 0,
+    "k": 0,
+    "inf": false
+  },
+  "nid": 8,
+  "_idealisFrame": {
+    "x": 1,
+    "y": 0,
+    "w": 13,
+    "h": 8.232189973614775,
+    "selection": {
+      "kind": "circ",
+      "id": 1
+    }
+  }
+}

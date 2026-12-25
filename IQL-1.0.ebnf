@@ -1,0 +1,91 @@
+(* Idealized Query Language 1.0. Keywords are case-insensitive;
+   names and physical quantities are case-sensitive. Clauses are optional,
+   in this order. Whitespace and -- line comments are ignored. *)
+query             = [select_clause], [range_clause], [where_clause],
+                    [order_clause], [limit_clause], [";"] ;
+select_clause     = "SELECT", select_item, {",", select_item} ;
+select_item       = "*" | identifier, ".", "*"
+                  | expression, ["AS", alias] ;
+alias             = identifier | string ;
+range_clause      = "IN", "[", [time_value], ",", [time_value], "]" ;
+time_value        = timecode | number ; (* finite, nonnegative seconds *)
+timecode          = unsigned_integer, ":", unsigned_integer ;
+(* Timecode: seconds : 60-Hz tick, second integer 0..59.
+   Numeric bounds are seconds; mixed formats are allowed. *)
+where_clause      = "WHERE", boolean_expression ;
+order_clause      = "ORDER", "BY", order_item, {",", order_item} ;
+order_item        = arithmetic_expression, [direction]
+                  | proximity, [direction]
+                  | extremum ;
+direction         = "ASC" | "DESC" ;
+proximity         = arithmetic_expression, "==", arithmetic_expression
+                  | "(", proximity, ")" ;
+extremum          = ("MAX" | "MIN"), "(", arithmetic_expression, ")" ;
+limit_clause      = "LIMIT", (positive_integer | "ALL") ;
+expression        = boolean_expression | arithmetic_expression ;
+boolean_expression = or_expression ;
+or_expression     = and_expression, {"OR", and_expression} ;
+and_expression    = not_expression, {"AND", not_expression} ;
+not_expression    = "NOT", not_expression | predicate ;
+predicate         = arithmetic_expression, comparison, arithmetic_expression
+                  | "TRUE" | "FALSE" | boolean_function
+                  | "(", boolean_expression, ")" ;
+comparison        = "==" | "!=" | "<" | ">" | "<=" | ">=" ;
+arithmetic_expression = term, {("+" | "-"), term} ;
+term              = unary, {("*" | "/" | "%"), unary} ;
+unary             = ("+" | "-"), unary | power ;
+power             = primary, ["^", unary] ;
+primary           = number | identifier | identifier, ".", identifier
+                  | numeric_function | "(", arithmetic_expression, ")" ;
+numeric_function  = math_function, "(", arithmetic_expression,
+                    {",", arithmetic_expression}, ")"
+                  | "distance", "(", identifier, ",", identifier, ")" ;
+boolean_function  = "collision", "(", identifier, ",", identifier, ")" ;
+math_function     = "abs" | "sqrt" | "sin" | "cos" | "tan"
+                  | "asin" | "acos" | "atan" | "atan2" | "ln" | "log"
+                  | "exp" | "floor" | "ceil" | "round" | "sign" ;
+number            = (unsigned_integer, [".", {digit}] | ".", digit, {digit}),
+                    [("e" | "E"), ["+" | "-"], unsigned_integer] ;
+positive_integer  = unsigned_integer ; (* semantic constraint >0 *)
+unsigned_integer  = digit, {digit} ;
+digit             = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+identifier        = letter_or_underscore, {letter_or_underscore | unicode_number} ;
+(* Unicode letters or underscore; reserved clause words excluded. *)
+string            = double_quoted_string | single_quoted_string ;
+(* Double the quote delimiter to escape it. No multiline strings. *)
+(* Default IN = all records; WHERE = TRUE; ORDER BY time ASC; LIMIT = ALL.
+   If LIMIT is omitted, return all matching rows. An explicit numeric LIMIT
+   restricts both results and CSV. Results are displayed in pages of up to
+   100 rows; the CSV contains all returned rows regardless of current page.
+   SELECT omitted: time, frame, referenced quantities. SELECT * includes
+   all recorded global/body/circuit fields; wildcard support is type-specific.
+   Parenthesized equality in ORDER BY evaluates absolute error, not boolean.
+   MAX/MIN abbreviate DESC/ASC on a numeric expression, not aggregates.
+   Invalid numeric results: excluded from filters/sort, blank in CSV.
+   CSV includes SELECT columns only; time/frame used internally to seek.
+   Frames with equal sorting keys: ascending recorded frame index.
+   timecode is physical time at 60 ticks/s; actual record positions may
+   differ when simulation playback speed changes. *)
+
+(* Recorded global quantities: time, frame, kinetic, translational, rotational,
+   gravitational, elastic, buoyant, potential, mechanical, electric, magnetic,
+   energy, work, mass, momentumX, momentumY, momentum, angularMomentum,
+   centerX, centerY, centerVX, centerVY, centerSpeed, charge, collisions,
+   resistivePower.
+   potential = gravitational + elastic + buoyant;
+   mechanical = kinetic + potential;
+   electric = Coulomb potential + energy in capacitors;
+   magnetic = energy in inductors; energy = mechanical + electric + magnetic.
+   mass/center/momentum/angularMomentum exclude fixed bodies; angularMomentum
+   uses the world origin. charge is total body charge. collisions counts
+   distinct observed collision events per pair, not per body.
+   work is the physics engine's tracked external force work.
+   Body theta is in radians; legacy a is in degrees. Body I and J both
+   denote moment of inertia; circuit I denotes current.
+   Trigonometric function arguments are in radians. Undefined acceleration
+   and forces at the initial frame or on fixed bodies are blank.
+   CSV: UTF-8 BOM, full recorded numeric precision, SELECT columns only;
+   user aliases are escaped for CSV and spreadsheet formula injection.
+   CSV size is limited to approximately 128 MB; use IN/SELECT if exceeded.
+   Cumulative dissipation and Joule heating are not available until
+   the physical energy ledger implements them. *)

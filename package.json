@@ -1,0 +1,56 @@
+{
+  "name": "idealis",
+  "productName": "IDEALIS",
+  "version": "1.2.0",
+  "description": "Idealized Dynamics, Electromagnetism, And Light with Interactive Simulation",
+  "main": "main.js",
+  "author": "IDEALIS",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "devDependencies": {
+    "electron": "40.8.0",
+    "electron-builder": "26.0.12"
+  },
+  "scripts": {
+    "start": "electron .",
+    "import-html": "python3 scripts/import_html.py",
+    "build:mac": "python3 scripts/build.py mac",
+    "build:win": "python3 scripts/build.py win"
+  },
+  "build": {
+    "appId": "com.idealis.simulator",
+    "productName": "IDEALIS",
+    "asar": false,
+    "directories": {
+      "output": "dist/raw"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "IQL-1.0.ebnf",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.txt"
+    ],
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "artifactName": "IDEALIS-${version}-macOS-${arch}.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "IDEALIS-${version}-Windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  }
+}

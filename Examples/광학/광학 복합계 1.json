@@ -1,0 +1,329 @@
+{
+  "display": {
+    "global": {},
+    "objects": {}
+  },
+  "lenses": [
+    {
+      "x": -1.95,
+      "y": 0.35,
+      "ang": 100,
+      "h": 2.6,
+      "f": 1.8,
+      "mode": "f",
+      "id": 6,
+      "n": 1.5,
+      "R1": 1,
+      "R2": -1,
+      "label": ""
+    },
+    {
+      "x": 0.7,
+      "y": -2.2,
+      "ang": 15,
+      "h": 2.7,
+      "f": -2.2,
+      "mode": "f",
+      "id": 7,
+      "n": 1.5,
+      "R1": 1,
+      "R2": -1,
+      "label": ""
+    }
+  ],
+  "kB": 2e-07,
+  "cgroups": {},
+  "nocol": {},
+  "circuit": [],
+  "lights": [
+    {
+      "x": -3.1,
+      "y": -0.5,
+      "ang": 20,
+      "r": 0.19,
+      "m": 0.8,
+      "vx": 1.6,
+      "vy": 2.4,
+      "om": 0.85,
+      "beam": "fan",
+      "nr": 4,
+      "spread": 27,
+      "maxB": 8,
+      "hideLabel": true,
+      "id": 8,
+      "fixed": false,
+      "type": "disc",
+      "isLight": true,
+      "rho": 500,
+      "label": "광원8"
+    },
+    {
+      "x": 2.8,
+      "y": 1.95,
+      "ang": 205,
+      "r": 0.2,
+      "m": 0.9,
+      "vx": -2.2,
+      "vy": 1,
+      "om": -0.75,
+      "beam": "par",
+      "nr": 4,
+      "bw": 0.65,
+      "maxB": 8,
+      "hideLabel": true,
+      "id": 9,
+      "fixed": false,
+      "type": "disc",
+      "isLight": true,
+      "rho": 500,
+      "label": "광원9"
+    },
+    {
+      "x": 0.3,
+      "y": -3.45,
+      "ang": 85,
+      "r": 0.16,
+      "m": 0.7,
+      "vx": 2.4,
+      "vy": 0.7,
+      "om": 1.2,
+      "beam": "fan",
+      "nr": 3,
+      "spread": 20,
+      "maxB": 7,
+      "hideLabel": true,
+      "id": 10,
+      "fixed": false,
+      "type": "disc",
+      "isLight": true,
+      "rho": 500,
+      "label": "광원10"
+    }
+  ],
+  "coulomb": true,
+  "impulses": [],
+  "fregions": [],
+  "fluids": [
+    {
+      "x": 2.35,
+      "y": -1.65,
+      "w": 1.6,
+      "h": 2.95,
+      "rho": 1000,
+      "n": 1.55,
+      "label": "굴절 매질",
+      "kind": "fluid",
+      "id": 5,
+      "drag": 0
+    }
+  ],
+  "g": 0,
+  "substeps": 12,
+  "iters": 14,
+  "bodies": [
+    {
+      "type": "arc",
+      "x": 0,
+      "y": 0,
+      "R": 4.45,
+      "th": 360,
+      "m": 1,
+      "fixed": true,
+      "mirror": true,
+      "hideLabel": true,
+      "id": 1,
+      "rho": 500,
+      "label": "A",
+      "vx": 0,
+      "vy": 0,
+      "om": 0,
+      "a": 0
+    },
+    {
+      "type": "box",
+      "rod": true,
+      "x": 0,
+      "y": 0,
+      "a": 43,
+      "w": 2.6,
+      "h": 0.002,
+      "m": 1.5,
+      "om": 0.8,
+      "mirror": true,
+      "hideLabel": true,
+      "id": 2,
+      "rho": 500,
+      "label": "B",
+      "vx": 0,
+      "vy": 0
+    },
+    {
+      "type": "arc",
+      "x": 0,
+      "y": 2.65,
+      "a": 180,
+      "R": 1.4,
+      "th": 120,
+      "m": 1,
+      "fixed": true,
+      "mirror": true,
+      "hideLabel": true,
+      "id": 4,
+      "rho": 500,
+      "label": "C",
+      "vx": 0,
+      "vy": 0,
+      "om": 0
+    }
+  ],
+  "statics": [],
+  "pulleys": [],
+  "links": [
+    {
+      "kind": "hinge",
+      "a": {
+        "b": 2,
+        "s": 0
+      },
+      "b": {
+        "p": [
+          0,
+          0
+        ]
+      },
+      "ref": -0.7504915783575616,
+      "min": -90,
+      "max": 90,
+      "tq": 0,
+      "id": 3,
+      "target": "point"
+    }
+  ],
+  "rest": {
+    "1|2": 0.9,
+    "1|4": 0.9,
+    "2|4": 0.9,
+    "1|8": 0.95,
+    "2|8": 0.9,
+    "4|8": 0.9,
+    "1|9": 0.95,
+    "2|9": 0.9,
+    "4|9": 0.9,
+    "8|9": 0.9,
+    "1|10": 0.95,
+    "2|10": 0.9,
+    "4|10": 0.9,
+    "8|10": 0.9,
+    "9|10": 0.9
+  },
+  "fric": {
+    "1|2": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "1|4": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "2|4": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "1|8": {
+      "mode": "coef",
+      "s": 0.08,
+      "k": 0.04,
+      "inf": false
+    },
+    "2|8": {
+      "mode": "coef",
+      "s": 0.12,
+      "k": 0.08,
+      "inf": false
+    },
+    "4|8": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "1|9": {
+      "mode": "coef",
+      "s": 0.08,
+      "k": 0.04,
+      "inf": false
+    },
+    "2|9": {
+      "mode": "coef",
+      "s": 0.12,
+      "k": 0.08,
+      "inf": false
+    },
+    "4|9": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "8|9": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "1|10": {
+      "mode": "coef",
+      "s": 0.08,
+      "k": 0.04,
+      "inf": false
+    },
+    "2|10": {
+      "mode": "coef",
+      "s": 0.12,
+      "k": 0.08,
+      "inf": false
+    },
+    "4|10": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "8|10": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    },
+    "9|10": {
+      "mode": "coef",
+      "s": 0,
+      "k": 0,
+      "inf": false
+    }
+  },
+  "defE": 0.9,
+  "defF": {
+    "mode": "coef",
+    "s": 0,
+    "k": 0,
+    "inf": false
+  },
+  "nid": 11,
+  "_idealisFrame": {
+    "x": 0,
+    "y": 0,
+    "w": 15.791666666666666,
+    "h": 10,
+    "selection": {
+      "kind": "light",
+      "id": 8
+    }
+  }
+}

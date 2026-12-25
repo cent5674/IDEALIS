@@ -1,0 +1,176 @@
+{
+  "display": {
+    "global": {},
+    "objects": {}
+  },
+  "lenses": [],
+  "kB": 2e-07,
+  "cgroups": {
+    "1": {
+      "M": 1,
+      "fixed": true
+    }
+  },
+  "nocol": {},
+  "circuit": [
+    {
+      "kind": "battery",
+      "a": [
+        -3,
+        -2
+      ],
+      "b": [
+        -3,
+        2
+      ],
+      "V": 12,
+      "id": 1,
+      "r": 0,
+      "label": "E₁"
+    },
+    {
+      "kind": "ammeter",
+      "a": [
+        -3,
+        2
+      ],
+      "b": [
+        0,
+        2
+      ],
+      "id": 2
+    },
+    {
+      "kind": "wire",
+      "a": [
+        0,
+        2
+      ],
+      "b": [
+        1.5,
+        2
+      ],
+      "id": 3
+    },
+    {
+      "kind": "resistor",
+      "a": [
+        0,
+        2
+      ],
+      "b": [
+        0,
+        -2
+      ],
+      "R": 6,
+      "id": 4,
+      "label": "R₁"
+    },
+    {
+      "kind": "bulb",
+      "a": [
+        3,
+        2
+      ],
+      "b": [
+        3,
+        -2
+      ],
+      "R": 12,
+      "id": 5,
+      "label": "L₁"
+    },
+    {
+      "kind": "wire",
+      "a": [
+        3,
+        -2
+      ],
+      "b": [
+        1.5,
+        -2
+      ],
+      "id": 6
+    },
+    {
+      "kind": "wire",
+      "a": [
+        0,
+        -2
+      ],
+      "b": [
+        -3,
+        -2
+      ],
+      "id": 7
+    },
+    {
+      "kind": "voltmeter",
+      "a": [
+        1.5,
+        2
+      ],
+      "b": [
+        1.5,
+        -2
+      ],
+      "id": 8
+    },
+    {
+      "kind": "wire",
+      "a": [
+        1.5,
+        2
+      ],
+      "b": [
+        3,
+        2
+      ],
+      "id": 9
+    },
+    {
+      "kind": "wire",
+      "a": [
+        1.5,
+        -2
+      ],
+      "b": [
+        0,
+        -2
+      ],
+      "id": 10
+    }
+  ],
+  "lights": [],
+  "coulomb": true,
+  "impulses": [],
+  "fregions": [],
+  "fluids": [],
+  "g": 0,
+  "substeps": 12,
+  "iters": 14,
+  "bodies": [],
+  "statics": [],
+  "pulleys": [],
+  "links": [],
+  "rest": {},
+  "fric": {},
+  "defE": 1,
+  "defF": {
+    "mode": "coef",
+    "s": 0,
+    "k": 0,
+    "inf": false
+  },
+  "nid": 11,
+  "_idealisFrame": {
+    "x": 0,
+    "y": 0,
+    "w": 9.475,
+    "h": 6,
+    "selection": {
+      "kind": "circ",
+      "id": 8
+    }
+  }
+}

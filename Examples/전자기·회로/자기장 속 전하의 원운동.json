@@ -1,0 +1,73 @@
+{
+  "display": {
+    "global": {},
+    "objects": {}
+  },
+  "lenses": [],
+  "kB": 2e-07,
+  "cgroups": {},
+  "nocol": {},
+  "circuit": [],
+  "lights": [],
+  "coulomb": false,
+  "impulses": [],
+  "fregions": [
+    {
+      "x": 0,
+      "y": -3,
+      "w": 8,
+      "h": 6,
+      "mode": "bfield",
+      "F": 2,
+      "dir": "out",
+      "label": "균일 자기장",
+      "kind": "force",
+      "id": 1,
+      "ang": 0
+    }
+  ],
+  "fluids": [],
+  "g": 0,
+  "substeps": 12,
+  "iters": 14,
+  "bodies": [
+    {
+      "type": "disc",
+      "x": 0,
+      "y": 1,
+      "m": 1,
+      "r": 0.15,
+      "q": 1,
+      "vx": 2,
+      "label": "q>0",
+      "id": 2,
+      "rho": 500,
+      "vy": 0,
+      "om": 0,
+      "a": 0
+    }
+  ],
+  "statics": [],
+  "pulleys": [],
+  "links": [],
+  "rest": {},
+  "fric": {},
+  "defE": 1,
+  "defF": {
+    "mode": "coef",
+    "s": 0,
+    "k": 0,
+    "inf": false
+  },
+  "nid": 3,
+  "_idealisFrame": {
+    "x": 0,
+    "y": 0,
+    "w": 11.054166666666665,
+    "h": 7,
+    "selection": {
+      "kind": "body",
+      "id": 2
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# macOS metadata
+.DS_Store
+._*
+__MACOSX/
+
+# Dependencies and output
+node_modules/
+dist/
+out/
+coverage/
+*.log
+__pycache__/
+*.pyc
+
+# Local configuration and signing credentials
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.pem
+*.key
